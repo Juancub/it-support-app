@@ -1,0 +1,71 @@
+Prueba Técnica — Desarrollador Frontend Senior
+Datos de la prueba
+Campo Detalle
+Rol Desarrollador Frontend Senior
+Tecnologías React, TypeScript, AWS, Arquitectura
+Hexagonal, PostgreSQL
+Modalidad Práctica (take-home) + defensa
+técnica
+Duración 8–12 h de desarrollo + 60–90 min de
+defensa
+
+1. Objetivo
+Evaluar tu capacidad para diseñar, desarrollar y justificar una solución frontend moderna y
+mantenible, con dominio de React/TypeScript, Arquitectura Hexagonal, consumo de APIs
+REST, pruebas automatizadas, accesibilidad, PostgreSQL y AWS. Se evalúa la calidad del
+diseño y el criterio senior, no la cantidad de funcionalidades.
+2. Reto práctico
+Construye una aplicación web para gestionar solicitudes de soporte tecnológico de clientes.
+Entidad base:
+type SupportRequest = { id: string; title: string; description: string; customer: string; priority:
+"low"|"medium"|"high"|"critical"; status: "open"|"in_progress"|"resolved"|"closed"; assignedTo?:
+string; createdAt: string; updatedAt: string; }
+A. Listado: consulta desde API REST/mock, paginación, búsqueda (título/descripción/cliente),
+filtros por estado y prioridad, ordenamiento por fecha y prioridad, estados de
+carga/error/vacío, responsive.
+B. Detalle: ver información, cambiar estado, asignar responsable, cambiar prioridad,
+confirmación de cambios, manejo de errores y evitar pérdida de datos ante fallos de red.
+C. Creación: formulario con validaciones, mensajes claros, prevención de doble envío,
+confirmación y manejo de HTTP 4xx/5xx.
+D. UX: estados de carga/error/vacío/éxito, navegación por teclado, etiquetas y roles HTML
+correctos, contraste adecuado, diseño adaptable y persistencia de filtros.
+3. Requisitos técnicos
+React y TypeScript: componentes funcionales, TypeScript estricto, evitar any (salvo
+justificación), separar presentación de lógica, hooks correctos, evitar renders innecesarios,
+cancelar solicitudes, tipar respuestas/errores/estados. Puedes usar React Router, TanStack
+Query, Zustand, Redux Toolkit, React Hook Form o equivalentes si justificas la elección.
+Arquitectura Hexagonal: separar como mínimo domain/, application/, infrastructure/,
+presentation/ y shared/. La UI no debe depender directamente de fetch/Axios ni de detalles
+de infraestructura. Debe existir al menos: una entidad de dominio, un puerto/contrato, un
+caso de uso para listar, un caso de uso para actualizar, una implementación concreta del
+repositorio y una estrategia para reemplazar la API por un mock.
+4. Backend simulado
+Elige una opción: Mock Service Worker, JSON Server, API mock local, backend mínimo en
+Node.js u otro justificado. Debe soportar: GET /support-requests, GET /support-requests/:id,
+POST /support-requests y PATCH /support-requests/:id, simulando éxito, errores
+400/404/500 y latencia de red.
+5. PostgreSQL
+Entrega database/schema.sql con tablas de clientes, usuarios/responsables, solicitudes e
+historial de cambios; PK/FK, restricciones para estados y prioridades, índices justificados y
+campos de auditoría.
+Incluye database/queries.sql con: 1) solicitudes abiertas por prioridad, 2) solicitudes vencidas
+sin resolver, 3) tiempo promedio de resolución por cliente, 4) último estado de cada
+solicitud, 5) responsables con más solicitudes pendientes. Explica normalización, índices,
+manejo de fechas/zonas horarias y auditoría de cambios.
+6. Arquitectura AWS
+Entrega un diagrama y una explicación de la arquitectura de despliegue considerando:
+hosting del frontend, distribución, autenticación/autorización, API, persistencia PostgreSQL,
+observabilidad y gestión de secretos. Ejemplo posible: Route 53 → CloudFront → S3 → API
+Gateway → Lambda/backend → Amazon RDS PostgreSQL, con Amazon Cognito u otro
+equivalente. Se evalúa la justificación de seguridad, escalabilidad, disponibilidad, costos,
+separación de responsabilidades, ambientes, CI/CD y protección de credenciales.
+7. Pruebas automatizadas
+Unitarias: validaciones, transformaciones de datos, casos de uso, manejo de errores y reglas
+de prioridad/estado. Integración: listado, filtros, creación, actualización de estado y
+respuestas fallidas. Opcional: E2E, accesibilidad y rendimiento.
+8. Entregables
+Repositorio con: README.md; src/; tests/; database/schema.sql; database/queries.sql;
+docs/architecture.md; docs/architecture-diagram.[png|svg|drawio]; docs/adr/.
+El README.md debe incluir: descripción, requisitos previos, instalación, comandos de
+ejecución y de pruebas, decisiones técnicas, limitaciones, mejoras futuras, despliegue y
+variables de entorno (sin secretos reales).
